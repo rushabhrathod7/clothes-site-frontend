@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { ShoppingCart, Heart, ChevronRight } from "lucide-react";
+import { API_URL } from "@/config";
 
 const NewArrivalsSection = () => {
   const [products, setProducts] = useState([]);
@@ -10,12 +11,14 @@ const NewArrivalsSection = () => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
-        const response = await fetch("http://localhost:5000/api/public/products?newlyArrived=true");
-        
+        const response = await fetch(
+          `${API_URL}/public/products?newlyArrived=true`
+        );
+
         if (!response.ok) {
           throw new Error(`Error: ${response.status}`);
         }
-        
+
         const data = await response.json();
         setProducts(data.data || []);
         setLoading(false);
@@ -52,7 +55,9 @@ const NewArrivalsSection = () => {
     return (
       <div className="py-12 bg-white">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <p className="text-gray-600">No new arrivals available at the moment.</p>
+          <p className="text-gray-600">
+            No new arrivals available at the moment.
+          </p>
         </div>
       </div>
     );
@@ -65,8 +70,8 @@ const NewArrivalsSection = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
             New Arrivals
           </h2>
-          <a 
-            href="#" 
+          <a
+            href="#"
             className="text-teal-600 hover:text-teal-800 font-medium flex items-center"
           >
             View All
@@ -74,33 +79,37 @@ const NewArrivalsSection = () => {
           </a>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {products.map(product => (
-            <div 
-              key={product.id} 
+          {products.map((product) => (
+            <div
+              key={product.id}
               className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100"
             >
               <div className="relative">
-                <img 
-                  src={product.images && product.images.length > 0 ? product.images[0].url : "/api/placeholder/400/320"} 
-                  alt={product.name} 
-                  className="w-full h-64 object-cover" 
+                <img
+                  src={
+                    product.images && product.images.length > 0
+                      ? product.images[0].url
+                      : "https://placehold.co/400x320?text=No+Image"
+                  }
+                  alt={product.name}
+                  className="w-full h-64 object-cover"
                 />
                 <div className="absolute top-2 left-2 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
                   NEW
                 </div>
-                <button 
-                  className="absolute top-2 right-2 bg-white rounded-full p-2 text-gray-700 hover:text-red-500 shadow-md"
-                >
+                <button className="absolute top-2 right-2 bg-white rounded-full p-2 text-gray-700 hover:text-red-500 shadow-md">
                   <Heart size={18} />
                 </button>
               </div>
               <div className="p-4">
-                <h3 className="font-medium text-gray-900 mb-3">{product.name}</h3>
+                <h3 className="font-medium text-gray-900 mb-3">
+                  {product.name}
+                </h3>
                 <div className="flex items-center justify-between mt-2">
-                  <span className="text-lg font-bold text-teal-600">₹{product.price.toFixed(2)}</span>
-                  <button 
-                    className="bg-teal-600 text-white p-2 rounded-lg hover:bg-teal-700 transition-colors"
-                  >
+                  <span className="text-lg font-bold text-teal-600">
+                    ₹{product.price.toFixed(2)}
+                  </span>
+                  <button className="bg-teal-600 text-white p-2 rounded-lg hover:bg-teal-700 transition-colors">
                     <ShoppingCart size={16} />
                   </button>
                 </div>
